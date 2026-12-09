@@ -1,108 +1,3 @@
-const navigation = [
-  { label: "Home", href: "/" },
-  { label: "Career", href: "/career/" },
-  { label: "Work", href: "/work/" },
-  { label: "Writing", href: "/writing/" },
-  { label: "About", href: "/about/" },
-];
-
-const baseUrl = import.meta.env.BASE_URL;
-
-function internalHref(path) {
-  const relativePath = path.replace(/^\/+/, "");
-  return relativePath ? `${baseUrl}${relativePath}` : baseUrl;
-}
-
-const career = [
-  {
-    company: "Amazon Web Services",
-    role: "Software Development Engineer II",
-    period: "Aug 2022 — Present",
-    summary:
-      "Architecting distributed cloud and GenAI platforms across Amazon Connect, with work spanning cross-region resilience, AgentCore and MCP infrastructure, LLM evaluation, security, operational readiness, and large-scale cost optimization.",
-    skills: ["Java", "AWS", "Distributed systems", "AgentCore", "MCP"],
-  },
-  {
-    company: "NinjaTrader",
-    role: "Software Engineer",
-    period: "Feb 2022 — Aug 2022",
-    summary:
-      "Led full-stack integrations during the Tradovate acquisition and redesigned onboarding, reporting, and analytics systems without disrupting live trading operations.",
-    skills: ["React", "Django", "GCP", "Platform migration"],
-  },
-  {
-    company: "Weidert Group",
-    role: "Software Engineer",
-    period: "Aug 2020 — Feb 2022",
-    summary:
-      "Built web applications, analytics tooling, APIs, and a Python/Flask CSS minification service that reduced application bundle sizes and improved first-load performance.",
-    skills: ["React", "Python", "Flask", "Analytics"],
-  },
-];
-
-const projects = [
-  {
-    name: "StackPilot",
-    type: "AI incident response · Featured",
-    description:
-      "An AI-powered on-call copilot that investigates alerts, connects evidence across code and observability tools, and drafts proposed fixes as pull requests.",
-    url: "/work/stackpilot/",
-    featured: true,
-    proof: ["100+ engineers", "1,000+ bugs fixed", "15-minute average resolution"],
-  },
-  {
-    name: "DroneSeek",
-    type: "Computer vision",
-    description:
-      "An autonomous facial-recognition drone built with Tello, OpenCV, Pandas, Pygame, and Flask.",
-    url: "https://github.com/hamzaehsan97/AI_Rescue_Drone",
-  },
-  {
-    name: "Texties",
-    type: "Full-stack product",
-    description:
-      "An SMS-based note-taking app built with Next.js, Flask, PostgreSQL, SQLAlchemy, and Twilio.",
-    url: "https://texties.netlify.app/",
-  },
-  {
-    name: "EV2EV",
-    type: "iOS · MakeHarvard winner",
-    description:
-      "A peer-to-peer approach to electric-vehicle charging, created as the winning MakeHarvard 2019 project.",
-    url: "https://github.com/hamzaehsan97/MakeHarvard2019-Ev2Ev",
-  },
-  {
-    name: "FlashPass",
-    type: "Mobile product",
-    description:
-      "A Flutter concept for a universal, location-aware car-wash membership and automated arrival experience.",
-    url: "https://github.com/hamzaehsan97/car_wash",
-  },
-  {
-    name: "Virus Growth Patterns",
-    type: "Data science",
-    description:
-      "An R-based study modeling early COVID-19 growth against international travel patterns.",
-    url: "https://github.com/hamzaehsan97/VirusGrowthPatterns",
-  },
-];
-
-const writing = [
-  {
-    label: "Personal notes",
-    title: "Essays and ideas",
-    description: "Occasional writing on software, learning, and building things.",
-    url: "https://medium.com/@hamzaehsan75",
-  },
-  {
-    label: "StackPilot blog",
-    title: "Notes from on-call",
-    description:
-      "Product writing about incident response, engineering debt, and AI-assisted debugging.",
-    url: "https://www.stack-pilot.com/blog",
-  },
-];
-
 export const routeMetadata = {
   "/": {
     title: "Hamza Ehsan — Software Engineer",
@@ -148,261 +43,119 @@ function normalizePath(pathname) {
   return withoutLegacyBase.endsWith("/") ? withoutLegacyBase : `${withoutLegacyBase}/`;
 }
 
-function Arrow() {
-  return <span aria-hidden="true">↗</span>;
+const baseUrl = import.meta.env.BASE_URL;
+
+function internalHref(path) {
+  return baseUrl + path.replace(/^\/+/, "");
 }
 
-function SectionHeading({ number, title, description }) {
-  return (
-    <div className="section-heading">
-      <p className="section-number">{number}</p>
-      <div>
-        <h2>{title}</h2>
-        {description && <p>{description}</p>}
-      </div>
-    </div>
-  );
-}
+const navigation = [
+  ["Work", "/work/"], ["Career", "/career/"], ["Writing", "/writing/"],
+  ["About", "/about/"], ["Résumé", "/resume/"],
+];
+
+const roles = [
+  {
+    company: "Amazon Web Services", title: "Software Development Engineer II",
+    date: "Joined August 2022",
+    detail: "I worked on Amazon Connect contact flows, including the integration with Amazon Lex bots. My other work at Amazon included testing how services handle regional failures and evaluating answers from language models.",
+  },
+  {
+    company: "NinjaTrader", title: "Software Engineer", date: "February – August 2022",
+    detail: "During the Tradovate acquisition, I worked on merging onboarding and reporting systems while customers continued to trade.",
+  },
+  {
+    company: "Weidert Group", title: "Software Engineer", date: "August 2020 – February 2022",
+    detail: "I built web apps and analytics tools. One of the smaller projects was a Flask service that minified CSS so browsers had less to download on the first visit.",
+  },
+];
+
+const evRepo = "https://github.com/hamzaehsan97/MakeHarvard2019-Ev2Ev";
+const submission = "https://devpost.com/software/makeharvard2019-ev2ev";
+
+const projects = [
+  ["StackPilot", "On-call software that follows an alert from logs to code and drafts a pull request for review.", internalHref("/work/stackpilot/")],
+  ["EV2EV", "An iPhone prototype for finding another electric car nearby when you need a charge.", evRepo],
+  ["Texties", "A notes app you can write to by text message. Twilio receives the SMS and Flask stores the note in PostgreSQL.", "https://texties.netlify.app/"],
+  ["DroneSeek", "A Tello drone that uses OpenCV to recognize faces.", "https://github.com/hamzaehsan97/AI_Rescue_Drone"],
+  ["FlashPass", "A Flutter prototype that uses a driver’s location to check them in at a car wash.", "https://github.com/hamzaehsan97/car_wash"],
+  ["Virus Growth Patterns", "An R project comparing early COVID-19 growth with international travel patterns.", "https://github.com/hamzaehsan97/VirusGrowthPatterns"],
+];
 
 function Header({ pathname }) {
   return (
     <header className="site-header">
-      <a className="wordmark" href={internalHref("/")} aria-label="Hamza Ehsan, home">
-        HE
-      </a>
+      <a className="signature" href={internalHref("/")} aria-label="Hamza Ehsan, home">Hamza Ehsan</a>
       <nav aria-label="Primary navigation">
-        {navigation.map((item) => {
-          const isActive = item.href === pathname;
-          return (
-            <a
-              key={item.label}
-              href={internalHref(item.href)}
-              aria-current={isActive ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          );
-        })}
+        {navigation.map(([label, path]) => (
+          <a key={path} href={internalHref(path)} aria-current={pathname === path ? "page" : undefined}>{label}</a>
+        ))}
       </nav>
     </header>
   );
 }
 
-function PageIntro({ eyebrow, title, description, children }) {
+function Footer() {
   return (
-    <header className="page-intro">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
-      <p className="hero-copy">{description}</p>
-      {children}
-    </header>
+    <footer>
+      <a href="mailto:hamza-ehsan@outlook.com">hamza-ehsan@outlook.com</a>
+      <div>
+        <a href="https://github.com/hamzaehsan97">GitHub</a>
+        <a href="https://www.linkedin.com/in/ehsan-hamza/">LinkedIn</a>
+        <a href="https://medium.com/@hamzaehsan75">Medium</a>
+      </div>
+    </footer>
   );
 }
 
-function CareerSection({ standalone = false }) {
+// Cambridge-area sample pins from the iOS prototype. The fourth fixture is outside the map.
+const localPins = [
+  { name: "You", lat: 42.380098, lon: -71.116629 },
+  { name: "Bob", lat: 42.3825765, lon: -71.11496 },
+  { name: "Bobby", lat: 42.387885, lon: -71.126026 },
+  { name: "not bob", lat: 42.380761, lon: -71.113345 },
+];
+
+function PrototypeFigure() {
   return (
-    <section className={`section${standalone ? " section--standalone" : ""}`} id="career">
-      {!standalone && (
-        <SectionHeading
-          number="01"
-          title="Career"
-          description="Recent work across cloud services, AI platforms, trading systems, and full-stack product development."
-        />
-      )}
-      <div className="timeline">
-        {career.map((item) => (
-          <article className="timeline-item" key={item.company}>
-            <div className="timeline-meta">
-              <p>{item.period}</p>
-              <h3>{item.company}</h3>
-              <p>{item.role}</p>
-            </div>
-            <div className="timeline-detail">
-              <p>{item.summary}</p>
-              <ul className="tag-list" aria-label={`${item.company} skills`}>
-                {item.skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
+    <figure className="prototype">
+      <div className="map" role="img" aria-label="Plot of the EV2EV prototype’s Cambridge test data. Bobby is northwest of the driver. Bob and not bob are to the east.">
+        <span className="map-place">Cambridge, MA</span>
+        <span className="north">↑ N</span>
+        {localPins.map(({ name, lat, lon }) => (
+          <span className="pin" data-driver={name === "You" || undefined} key={name}
+            style={{ left: ((lon + 71.131) / 0.024 * 100) + "%", bottom: ((lat - 42.377) / 0.014 * 100) + "%" }}>
+            <span>{name}</span>
+          </span>
         ))}
       </div>
-      {standalone && (
-        <a className="inline-link" href={internalHref("/resume/")}>
-          Read the full résumé <Arrow />
-        </a>
-      )}
-    </section>
-  );
-}
-
-function WorkSection({ standalone = false }) {
-  return (
-    <section className={`section${standalone ? " section--standalone" : ""}`} id="work">
-      {!standalone && (
-        <SectionHeading
-          number="02"
-          title="Selected work"
-          description="Products and experiments spanning AI operations, computer vision, mobile software, and data systems."
-        />
-      )}
-      <div className="project-grid">
-        {projects.map((project, index) => {
-          const external = project.url.startsWith("http");
-          return (
-            <a
-              className={`project-card${project.featured ? " project-card--featured" : ""}`}
-              href={external ? project.url : internalHref(project.url)}
-              key={project.name}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noreferrer" : undefined}
-            >
-              <div className="card-topline">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <Arrow />
-              </div>
-              <div className="project-card__content">
-                <p className="project-type">{project.type}</p>
-                <h3>{project.name}</h3>
-                <p>{project.description}</p>
-                {project.proof && (
-                  <ul className="project-proof" aria-label="StackPilot highlights">
-                    {project.proof.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </a>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function WritingSection({ standalone = false }) {
-  return (
-    <section className={`section${standalone ? " section--standalone" : ""}`} id="writing">
-      {!standalone && (
-        <SectionHeading
-          number="03"
-          title="Writing"
-          description="A small index of ideas, notes, and product thinking—kept easy to browse."
-        />
-      )}
-      <div className="writing-list">
-        {writing.map((item) => (
-          <a
-            className="feature-link"
-            href={item.url}
-            key={item.title}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <div>
-              <p className="project-type">{item.label}</p>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </div>
-            <Arrow />
-          </a>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function AboutSection({ standalone = false }) {
-  return (
-    <section className={`section${standalone ? " section--standalone" : ""}`} id="about">
-      {!standalone && (
-        <SectionHeading
-          number="04"
-          title="Away from the keyboard"
-          description="Cycling, reading, cooking, and the questions that come from studying both computers and people."
-        />
-      )}
-      <div className="life-grid">
-        <article>
-          <p className="project-type">Outside</p>
-          <h3>Cycling</h3>
-          <p>Long rides, new routes, and time away from the desk.</p>
-        </article>
-        <article>
-          <p className="project-type">Learning</p>
-          <h3>Reading</h3>
-          <p>Technology, philosophy, human behavior, and useful contrarian ideas.</p>
-        </article>
-        <article>
-          <p className="project-type">Making</p>
-          <h3>Cooking</h3>
-          <p>A different kind of systems thinking—with a better payoff at the end.</p>
-        </article>
-      </div>
-
-      <article className="education-row">
-        <p className="project-type">Education</p>
-        <div>
-          <h3>Lawrence University</h3>
-          <p>Bachelor’s in Computer Science and Philosophy, 2020</p>
-        </div>
-      </article>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section className="contact" aria-labelledby="contact-title">
-      <p className="eyebrow">Get in touch</p>
-      <h2 id="contact-title">Have an interesting problem—or a good question?</h2>
-      <a className="contact-email" href="mailto:hamza-ehsan@outlook.com">
-        hamza-ehsan@outlook.com <Arrow />
-      </a>
-    </section>
+      <figcaption>Sample cars from our <a href={evRepo + "/blob/master/Ev2Ev/carStats.json"}>original test data</a>.</figcaption>
+    </figure>
   );
 }
 
 function HomePage() {
   return (
     <>
-      <section className="hero" id="home">
-        <p className="eyebrow">Hamza Ehsan · Software engineer · Seattle</p>
-        <h1>Engineer by trade. Curious by default.</h1>
-        <p className="hero-copy">
-          I build distributed systems and AI platforms at AWS, and I’m exploring how software
-          can make on-call work calmer through StackPilot.
-        </p>
-        <div className="hero-links">
-          <a className="primary-link" href={internalHref("/work/")}>
-            See selected work
-          </a>
-          <a href={internalHref("/resume/")}>
-            Read résumé <Arrow />
-          </a>
+      <header className="intro">
+        <h1>Salam, I’m Hamza.</h1>
+        <p>I’m a software engineer in Seattle. At Amazon, I worked on the part of a contact center that decides what happens next when someone calls.</p>
+        <p>I also helped build <a href={internalHref("/work/stackpilot/")}>StackPilot</a> to answer a question I know from on-call: where in the code did this alert come from?</p>
+      </header>
+      <article className="feature">
+        <div>
+          <p className="dateline">MakeHarvard · February 2019</p>
+          <h2>Could another car give yours a charge?</h2>
+          <p>At MakeHarvard, our team built EV2EV, an iPhone prototype for finding a nearby driver who could help. Our Swift app plotted cars on a map. One snag was the Arduino’s Wi-Fi shield, which couldn’t connect to the event network.</p>
+          <p className="feature-note">Our project won the MassCEC Clean Transportation Challenge.</p>
+          <a href={submission}>Read our hackathon write-up</a>
         </div>
+        <PrototypeFigure />
+      </article>
+      <section className="home-links">
+        <h2>More of my work</h2>
+        <div><a href={internalHref("/work/")}>Project index</a><a href={internalHref("/career/")}>Career history</a><a href={internalHref("/resume/")}>Résumé</a></div>
       </section>
-      <CareerSection />
-      <WorkSection />
-      <WritingSection />
-      <AboutSection />
-      <Contact />
-    </>
-  );
-}
-
-function CareerPage() {
-  return (
-    <>
-      <PageIntro
-        eyebrow="Career"
-        title="Distributed systems, AI platforms, and product engineering."
-        description="Six years of engineering experience spanning global AWS services, trading platforms, and full-stack products."
-      />
-      <CareerSection standalone />
-      <Contact />
     </>
   );
 }
@@ -410,185 +163,84 @@ function CareerPage() {
 function WorkPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="Selected work"
-        title="Things I’ve followed through."
-        description="A collection of products and experiments across AI operations, computer vision, full-stack software, and data science."
-      />
-      <WorkSection standalone />
-      <Contact />
+      <h1>Projects</h1>
+      <dl className="index-list">
+        {projects.map(([name, detail, url]) => (
+          <div key={name}><dt><a href={url}>{name}</a></dt><dd>{detail}</dd></div>
+        ))}
+      </dl>
     </>
   );
 }
 
+function CareerHistory() {
+  return roles.map(({ company, date, title, detail }) => (
+    <article className="role" key={company}>
+      <div><p className="dateline">{date}</p><h2>{company}</h2><p className="role-title">{title}</p></div>
+      <p>{detail}</p>
+    </article>
+  ));
+}
+
+function CareerPage() {
+  return <><h1>Career</h1><CareerHistory /><a href={internalHref("/resume/")}>My résumé</a></>;
+}
+
 function StackPilotPage() {
   return (
-    <>
-      <PageIntro
-        eyebrow="Selected work · StackPilot"
-        title="A calmer way to handle on-call."
-        description="StackPilot is an AI-powered on-call copilot that investigates alerts, connects evidence across code and observability tools, and drafts proposed fixes as pull requests."
-      >
-        <div className="hero-links">
-          <a
-            className="primary-link"
-            href="https://www.stack-pilot.com/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Visit StackPilot <Arrow />
-          </a>
-          <a href="https://www.stack-pilot.com/blog" target="_blank" rel="noreferrer">
-            Read the blog <Arrow />
-          </a>
-        </div>
-      </PageIntro>
-
-      <section className="section section--standalone">
-        <div className="metric-grid" aria-label="StackPilot highlights">
-          <article>
-            <strong>100+</strong>
-            <span>engineers</span>
-          </article>
-          <article>
-            <strong>1,000+</strong>
-            <span>bugs fixed</span>
-          </article>
-          <article>
-            <strong>15 min</strong>
-            <span>average resolution</span>
-          </article>
-        </div>
-        <div className="detail-grid">
-          <article>
-            <p className="project-type">Investigate</p>
-            <h2>Start with evidence.</h2>
-            <p>
-              StackPilot investigates alerts using context from the systems engineers already
-              rely on, reducing the time spent assembling a picture by hand.
-            </p>
-          </article>
-          <article>
-            <p className="project-type">Resolve</p>
-            <h2>Move from diagnosis to action.</h2>
-            <p>
-              It connects signals across code and observability tools, then drafts a proposed
-              fix as a pull request for an engineer to review.
-            </p>
-          </article>
-        </div>
-      </section>
-      <Contact />
-    </>
+    <article className="prose">
+      <a href={internalHref("/work/")}>All projects</a>
+      <h1>StackPilot</h1>
+      <p className="lead">A page comes in. You have a log entry, a dashboard, and a repository open. Which piece of code explains what you’re seeing?</p>
+      <p>That’s the part of on-call we built StackPilot around. It gathers evidence from observability tools, follows it into the codebase, and drafts a proposed fix. The handoff is a pull request an engineer can review.</p>
+      <h2>Project figures</h2>
+      <p>The figures from our project summary were 100+ engineers, 1,000+ bugs fixed, and an average resolution time of 15 minutes.</p>
+      <p><a href="https://www.stack-pilot.com/">StackPilot website</a> · <a href="https://www.stack-pilot.com/blog">Engineering blog</a></p>
+    </article>
   );
 }
 
 function WritingPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="Writing"
-        title="Notes on software and building."
-        description="Personal essays and product writing about engineering, incident response, and the ideas that survive contact with real systems."
-      />
-      <WritingSection standalone />
-      <Contact />
+      <h1>Writing</h1>
+      <dl className="index-list">
+        <div><dt><a href="https://medium.com/@hamzaehsan75">My Medium archive</a></dt><dd>My occasional essays on software and learning.</dd></div>
+        <div><dt><a href="https://www.stack-pilot.com/blog">StackPilot blog</a></dt><dd>Writing from the project about debugging, engineering debt, and what happens after an alert fires.</dd></div>
+      </dl>
     </>
   );
 }
 
 function AboutPage() {
   return (
-    <>
-      <PageIntro
-        eyebrow="About"
-        title="Computers, people, and the space between them."
-        description="I’m a Seattle-based software engineer. Studying computer science and philosophy shaped how I think about systems: what they do, whom they serve, and where their assumptions break."
-      />
-      <AboutSection standalone />
-      <Contact />
-    </>
+    <article className="prose">
+      <h1>About me</h1>
+      <p className="lead">I studied computer science and philosophy at Lawrence University in Appleton, Wisconsin. I graduated in 2020 and now live in the Seattle area.</p>
+      <p>I cycle, cook, and read. An earlier version of this site had a feed of my bike rides and a little bookshelf. Two books on it were <cite>Soonish</cite> and <cite>The Lean Startup</cite>.</p>
+      <p><a href={internalHref("/work/")}>Things I’ve built</a></p>
+    </article>
   );
 }
 
 function ResumePage() {
   return (
     <>
-      <PageIntro
-        eyebrow="Résumé"
-        title="Software Engineer II · Distributed Systems & AI Platforms"
-        description="Six years of experience architecting distributed cloud and GenAI platforms, with cross-team leadership across system architecture, resilience, AI infrastructure, security, operational readiness, and cost optimization."
-      >
-        <div className="hero-links">
-          <a
-            className="primary-link"
-            href={internalHref("/resume.pdf")}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View PDF <Arrow />
-          </a>
-          <a href={internalHref("/resume.pdf")} download="Hamza_Ehsan_SWE_Resume.pdf">
-            Download résumé
-          </a>
-        </div>
-      </PageIntro>
-
-      <section className="section section--standalone resume-summary">
-        <div className="skill-groups">
-          <article>
-            <p className="project-type">Languages</p>
-            <p>Java, Python, TypeScript, JavaScript, SQL</p>
-          </article>
-          <article>
-            <p className="project-type">Cloud & AI</p>
-            <p>AWS, AgentCore, Model Context Protocol, Amazon Bedrock, Lambda, ECS Fargate</p>
-          </article>
-          <article>
-            <p className="project-type">Engineering</p>
-            <p>Distributed systems, microservices, event-driven architecture, system design, CI/CD, observability, IAM, incident response</p>
-          </article>
-        </div>
-        <CareerSection standalone />
-      </section>
-      <Contact />
+      <h1>Résumé</h1>
+      <p className="lead">Hamza Ehsan · Software engineer</p>
+      <div className="resume-links">
+        <a href={internalHref("/resume.pdf")}>View PDF</a>
+        <a href={internalHref("/resume.pdf")} download="Hamza_Ehsan_SWE_Resume.pdf">Download résumé</a>
+      </div>
+      <CareerHistory />
+      <h2>Tools I’ve worked with</h2>
+      <p>Java, Python, TypeScript, JavaScript, SQL, AWS Lambda, ECS Fargate, Bedrock, AgentCore, and the Model Context Protocol.</p>
     </>
   );
 }
 
 function NotFoundPage() {
-  return (
-    <PageIntro
-      eyebrow="404"
-      title="This page wandered off."
-      description="The page you requested does not exist, but the rest of the site is close by."
-    >
-      <div className="hero-links">
-        <a className="primary-link" href={internalHref("/")}>
-          Return home
-        </a>
-      </div>
-    </PageIntro>
-  );
-}
-
-function Footer() {
-  return (
-    <footer>
-      <p>© {new Date().getFullYear()} Hamza Ehsan</p>
-      <div className="footer-links">
-        <a href="https://github.com/hamzaehsan97" target="_blank" rel="noreferrer">
-          GitHub <Arrow />
-        </a>
-        <a href="https://www.linkedin.com/in/ehsan-hamza/" target="_blank" rel="noreferrer">
-          LinkedIn <Arrow />
-        </a>
-        <a href="https://medium.com/@hamzaehsan75" target="_blank" rel="noreferrer">
-          Medium <Arrow />
-        </a>
-      </div>
-    </footer>
-  );
+  return <><h1>Page not found</h1><p><a href={internalHref("/")}>Back to the homepage</a></p></>;
 }
 
 const pageComponents = {
@@ -601,24 +253,15 @@ const pageComponents = {
   "/resume/": ResumePage,
 };
 
-function App({ pathname }) {
-  const currentPath = normalizePath(
-    pathname ?? (typeof window !== "undefined" ? window.location.pathname : "/"),
-  );
+export default function App({ pathname }) {
+  const currentPath = normalizePath(pathname ?? (typeof window !== "undefined" ? window.location.pathname : "/"));
   const Page = pageComponents[currentPath] || NotFoundPage;
-
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Header pathname={currentPath} />
-      <main id="main-content">
-        <Page />
-      </main>
+      <main id="main-content"><Page /></main>
       <Footer />
     </div>
   );
 }
-
-export default App;
