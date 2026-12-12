@@ -54,9 +54,8 @@ p { margin: 0 0 1rem; }
   color: #fffdf8;
   font: .8rem/1.25 var(--mono);
 }
-.map-place, .north { position: absolute; top: .8rem; }
-.map-place { left: 1rem; }
-.north { right: 1rem; }
+.map-place { position: absolute; bottom: .8rem; left: 1rem; }
+.north { position: absolute; top: .8rem; right: 1rem; }
 .pin { position: absolute; width: .55rem; height: .55rem; border-radius: 50%; background: #f2c67a; transform: translate(-50%, 50%); }
 .pin span { position: absolute; bottom: .75rem; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .pin[data-driver] { background: white; outline: 1px solid white; outline-offset: 3px; }
