@@ -61,6 +61,9 @@ export function BinaryShape() {
         const height = y * c - z * s;
         let left = size / 2 + radius * (x * p - height * q);
         let top = size / 2 + radius * (x * q + height * p);
+        // Hit-test the projected surface before hover pushes the digits away.
+        bit.x = left;
+        bit.y = top;
         let force = 0;
         if (pointer && strength > .002) {
           const dx = left - pointer.x, dy = top - pointer.y;
@@ -85,15 +88,25 @@ export function BinaryShape() {
       bits = size < 420 ? makeBits(42, 14) : makeBits(68, 22);
       schedule();
     }
+    function hitsShape(x, y) {
+      const radius = Math.max(10, size * .026);
+      return bits?.some(bit => (bit.x - x) ** 2 + (bit.y - y) ** 2 <= radius ** 2);
+    }
     function move(event) {
       const box = el.getBoundingClientRect();
       pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+      el.style.cursor = hitsShape(pointer.x, pointer.y) ? "pointer" : "default";
       hover = 1;
       schedule();
     }
     function leave() { hover = 0; schedule(); }
     function turn(event) { scroll = event.detail; schedule(); }
-    function change() {
+    function change(event) {
+      // Keyboard and assistive technology activation have no pointer coordinates.
+      if (event.detail !== 0) {
+        const box = el.getBoundingClientRect();
+        if (!hitsShape(event.clientX - box.left, event.clientY - box.top)) return;
+      }
       target++;
       setActive(target % shapes.length);
       schedule();
@@ -120,8 +133,7 @@ export function BinaryShape() {
   }, []);
 
   return <button className="binary" type="button" disabled={active === null}
-    aria-label={`Binary ${shapes[active ?? 0]}. Change shape`}>
+    aria-label={`Binary ${shapes[active ?? 0]}. Activate to cycle shapes`}>
     <canvas ref={canvas} aria-hidden="true" />
-    <span>Change shape ↻</span>
   </button>;
 }

@@ -168,18 +168,13 @@ small { color: var(--muted); }
   justify-self: center;
   background: none;
   border: none;
-  color: #344355;
   padding: 0;
-  cursor: pointer;
-  font: .87rem var(--sans);
   touch-action: pan-y pinch-zoom;
   -webkit-tap-highlight-color: transparent;
 }
 .binary:disabled { visibility: hidden; }
 .binary:focus-visible { outline: 2px solid; outline-offset: 6px; border-radius: 2rem; }
 .binary canvas { width: 100%; aspect-ratio: 1; display: block; }
-.binary span { display: inline-block; padding: .55rem .2rem; border-bottom: 1px solid #34435566; }
-.binary:hover span { border-color: currentColor; }
 @media (max-width: 760px) {
   .intro { grid-template-columns: 1fr; padding: 9rem 0 3rem; gap: 1rem; }
   .intro h1 { font-size: clamp(2rem, 9.7vw, 2.7rem); }
