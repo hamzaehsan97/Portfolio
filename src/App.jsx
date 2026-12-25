@@ -1,3 +1,6 @@
+import { BinaryShape } from "./BinaryShape.jsx";
+import { Story, Flow, Incident, Globe } from "./Scenes.jsx";
+
 export const routeMetadata = {
   "/": {
     title: "Hamza Ehsan — Software Engineer",
@@ -58,15 +61,15 @@ const roles = [
   {
     company: "Amazon Web Services", title: "Software Development Engineer II",
     date: "Joined August 2022",
-    detail: "I worked on Amazon Connect contact flows, including the integration with Amazon Lex bots. My other work at Amazon included testing how services handle regional failures and evaluating answers from language models.",
+    detail: "I worked on the integration between Amazon Connect contact flows and Amazon Lex bots. I also tested how services behave when a region fails and evaluated answers from language models.",
   },
   {
     company: "NinjaTrader", title: "Software Engineer", date: "February – August 2022",
-    detail: "During the Tradovate acquisition, I worked on merging onboarding and reporting systems while customers continued to trade.",
+    detail: "When NinjaTrader acquired Tradovate, I helped bring the two companies’ onboarding and reporting systems together while customers continued to trade.",
   },
   {
     company: "Weidert Group", title: "Software Engineer", date: "August 2020 – February 2022",
-    detail: "I built web apps and analytics tools. One of the smaller projects was a Flask service that minified CSS so browsers had less to download on the first visit.",
+    detail: "I built web apps and analytics tools. One small project I liked was a Flask service that stripped unnecessary bytes from CSS before a visitor’s browser downloaded it.",
   },
 ];
 
@@ -74,12 +77,12 @@ const evRepo = "https://github.com/hamzaehsan97/MakeHarvard2019-Ev2Ev";
 const submission = "https://devpost.com/software/makeharvard2019-ev2ev";
 
 const projects = [
-  ["StackPilot", "On-call software that follows an alert from logs to code and drafts a pull request for review.", internalHref("/work/stackpilot/")],
-  ["EV2EV", "An iPhone prototype for finding another electric car nearby when you need a charge.", evRepo],
-  ["Texties", "A notes app you can write to by text message. Twilio receives the SMS and Flask stores the note in PostgreSQL.", "https://texties.netlify.app/"],
-  ["DroneSeek", "A Tello drone that uses OpenCV to recognize faces.", "https://github.com/hamzaehsan97/AI_Rescue_Drone"],
-  ["FlashPass", "A Flutter prototype that uses a driver’s location to check them in at a car wash.", "https://github.com/hamzaehsan97/car_wash"],
-  ["Virus Growth Patterns", "An R project comparing early COVID-19 growth with international travel patterns.", "https://github.com/hamzaehsan97/VirusGrowthPatterns"],
+  ["StackPilot", "An AI debugging tool I helped build. It traces production errors from logs to source code and drafts a pull request.", internalHref("/work/stackpilot/")],
+  ["EV2EV", "We used Swift and a map of nearby drivers to explore a roadside rescue idea. Could one EV give another a charge?", evRepo],
+  ["Texties", "Text a number to save a note. Twilio forwards the message to a Flask app, which writes it to PostgreSQL.", "https://texties.netlify.app/"],
+  ["DroneSeek", "I used OpenCV to look for faces in the video feed from a Tello drone.", "https://github.com/hamzaehsan97/AI_Rescue_Drone"],
+  ["FlashPass", "A Flutter experiment in automatic check-in. The app uses the driver’s location to tell when they’ve arrived at the car wash.", "https://github.com/hamzaehsan97/car_wash"],
+  ["Virus Growth Patterns", "I used R to compare international travel patterns with the early spread of COVID-19.", "https://github.com/hamzaehsan97/VirusGrowthPatterns"],
 ];
 
 function Header({ pathname }) {
@@ -129,34 +132,78 @@ function PrototypeFigure() {
           </span>
         ))}
       </div>
-      <figcaption>Sample cars from our <a href={evRepo + "/blob/master/Ev2Ev/carStats.json"}>original test data</a>.</figcaption>
+      <figcaption>Yes, “not bob” really is in our <a href={evRepo + "/blob/master/Ev2Ev/carStats.json"}>original test data</a>.</figcaption>
     </figure>
   );
 }
 
 function HomePage() {
   return (
-    <>
+    <Story>
       <header className="intro">
+        <div className="intro-copy">
         <h1>Salam, I’m Hamza.</h1>
-        <p>I’m a software engineer in Seattle. At Amazon, I worked on the part of a contact center that decides what happens next when someone calls.</p>
-        <p>I also helped build <a href={internalHref("/work/stackpilot/")}>StackPilot</a> to answer a question I know from on-call: where in the code did this alert come from?</p>
+        <p>I’m a software engineer based in Seattle. At AWS, I worked on how Amazon Connect routes calls.</p>
+        <p>On call, I kept asking myself, <em>“Which line of code just paged me?”</em> That’s why I helped build StackPilot.</p>
+        <a href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+        </div>
+        <BinaryShape />
       </header>
-      <article className="feature">
+
+      <section className="scene" id="work">
         <div>
-          <p className="dateline">MakeHarvard · February 2019</p>
+          <p className="dateline">Amazon Web Services</p>
+          <h2>“I need to change my flight.”</h2>
+          <p>Say that to a phone bot and you’ve given it a job. Now the software has to figure out what to do next.</p>
+          <p>I helped integrate Amazon Lex with Amazon Connect. Lex identifies the caller’s intent, and a contact flow uses it to decide whether to ask another question, run a task or connect the caller to an agent.</p>
+          <a href={internalHref("/career/")}>Career history →</a>
+          <ul className="history">{roles.map(role => <li key={role.company}>{role.company}<small>{role.title}</small></li>)}</ul>
+        </div>
+        <Flow />
+      </section>
+
+      <section className="scene">
+        <div>
+          <p className="dateline">StackPilot</p>
+          <h2>Checkout is failing. Now what?</h2>
+          <p>The alert says checkout errors are up. The log says a field is missing. I want to know where the code assumed it would always be there.</p>
+          <p>We built StackPilot to follow those clues into the codebase and draft a pull request an engineer can review.</p>
+          <a href={internalHref("/work/stackpilot/")}>Walk through the investigation →</a>
+        </div>
+        <Incident />
+      </section>
+
+      <section className="scene projects">
+        <div>
+          <p className="dateline">EV2EV · MakeHarvard 2019</p>
           <h2>Could another car give yours a charge?</h2>
-          <p>At MakeHarvard, our team built EV2EV, an iPhone prototype for finding a nearby driver who could help. Our Swift app plotted cars on a map. One snag was the Arduino’s Wi-Fi shield, which couldn’t connect to the event network.</p>
-          <p className="feature-note">Our project won the MassCEC Clean Transportation Challenge.</p>
-          <a href={submission}>Read our hackathon write-up</a>
+          <p>At MakeHarvard, we built a Swift app that mapped nearby drivers who might be able to share a charge. The part that tripped us up? Getting our Arduino’s Wi-Fi shield onto the event network.</p>
+          <p>EV2EV won the MassCEC Clean Transportation Challenge.</p>
+          <a href={submission}>Read the hackathon write-up →</a>
         </div>
         <PrototypeFigure />
-      </article>
-      <section className="home-links">
-        <h2>More of my work</h2>
-        <div><a href={internalHref("/work/")}>Project index</a><a href={internalHref("/career/")}>Career history</a><a href={internalHref("/resume/")}>Résumé</a></div>
+        <div className="more">
+          {projects.slice(2,4).map(([name,detail,url]) => <a key={name} href={url}>{name} →<small>{detail}</small></a>)}
+          <a href={internalHref("/work/")}>All projects →</a>
+        </div>
       </section>
-    </>
+
+      <section className="scene journey">
+        <div>
+          <h2>From Lahore to Seattle.</h2>
+          <p>I grew up in Lahore and moved to Wisconsin to study computer science and philosophy. I still use both when I’m debugging. What do I know, and what am I assuming?</p>
+          <a href={internalHref("/about/")}>More about me →</a>
+          <h3>Writing</h3>
+          <WritingLinks />
+        </div>
+        <Globe />
+      </section>
+      <section className="contact">
+        <h2>Let’s talk.</h2>
+        <p>Building a developer tool or chasing a bug you can’t quite explain? I’d love to hear about it. <a href="mailto:hamza-ehsan@outlook.com">Email me</a>.</p>
+        <a href={internalHref("/resume/")}>View my résumé →</a>
+      </section>
+    </Story>
   );
 }
 
@@ -164,6 +211,7 @@ function WorkPage() {
   return (
     <>
       <h1>Projects</h1>
+      <p className="lead">A few things I’ve built with teammates and on my own, from hackathon prototypes to tools for engineers on call.</p>
       <dl className="index-list">
         {projects.map(([name, detail, url]) => (
           <div key={name}><dt><a href={url}>{name}</a></dt><dd>{detail}</dd></div>
@@ -183,7 +231,7 @@ function CareerHistory() {
 }
 
 function CareerPage() {
-  return <><h1>Career</h1><CareerHistory /><a href={internalHref("/resume/")}>My résumé</a></>;
+  return <><h1>Career</h1><p className="lead">I started out making websites load faster. At AWS, I got interested in what happens when one service slows down and others are waiting on it.</p><CareerHistory /><a href={internalHref("/resume/")}>My résumé</a></>;
 }
 
 function StackPilotPage() {
@@ -191,33 +239,40 @@ function StackPilotPage() {
     <article className="prose">
       <a href={internalHref("/work/")}>All projects</a>
       <h1>StackPilot</h1>
-      <p className="lead">A page comes in. You have a log entry, a dashboard, and a repository open. Which piece of code explains what you’re seeing?</p>
-      <p>That’s the part of on-call we built StackPilot around. It gathers evidence from observability tools, follows it into the codebase, and drafts a proposed fix. The handoff is a pull request an engineer can review.</p>
-      <h2>Project figures</h2>
-      <p>The figures from our project summary were 100+ engineers, 1,000+ bugs fixed, and an average resolution time of 15 minutes.</p>
+      <p className="lead">When I’m debugging a production incident, I usually have a dashboard, a log viewer and a code editor open. I wanted a way to follow the same error across all three.</p>
+      <p>I helped build StackPilot to gather evidence from monitoring tools, find the relevant code and propose a fix. Here’s a simplified example of what I’d look for during review.</p>
+      <Incident />
+      <h2>Would I merge this?</h2>
+      <p>I’d start by checking whether the shipping service actually requires a region for this address. If it’s optional, adding a validation check could still block a perfectly valid order.</p>
+      <p>That’s why I like the pull request as the handoff. I can check the assumptions, ask for a regression test and review the change before it ships.</p>
+      <h2>StackPilot in use</h2>
+      <p>Our project summary lists 100+ engineers, 1,000+ bugs fixed and an average resolution time of 15 minutes.</p>
       <p><a href="https://www.stack-pilot.com/">StackPilot website</a> · <a href="https://www.stack-pilot.com/blog">Engineering blog</a></p>
     </article>
   );
 }
 
-function WritingPage() {
+function WritingLinks() {
   return (
-    <>
-      <h1>Writing</h1>
-      <dl className="index-list">
-        <div><dt><a href="https://medium.com/@hamzaehsan75">My Medium archive</a></dt><dd>My occasional essays on software and learning.</dd></div>
-        <div><dt><a href="https://www.stack-pilot.com/blog">StackPilot blog</a></dt><dd>Writing from the project about debugging, engineering debt, and what happens after an alert fires.</dd></div>
+    <dl className="index-list">
+        <div><dt><a href="https://medium.com/@hamzaehsan75">My Medium archive</a></dt><dd>Notes on software and how I learn new things.</dd></div>
+        <div><dt><a href="https://www.stack-pilot.com/blog">StackPilot blog</a></dt><dd>Our team’s writing on debugging production incidents and dealing with technical debt.</dd></div>
       </dl>
-    </>
   );
+}
+
+function WritingPage() {
+  return <><h1>Writing</h1><p className="lead">I write to figure out what I’ve learned. My own essays live on Medium. For a closer look at how we think about on-call work, start with the StackPilot blog.</p><WritingLinks /></>;
 }
 
 function AboutPage() {
   return (
     <article className="prose">
       <h1>About me</h1>
-      <p className="lead">I studied computer science and philosophy at Lawrence University in Appleton, Wisconsin. I graduated in 2020 and now live in the Seattle area.</p>
-      <p>I cycle, cook, and read. An earlier version of this site had a feed of my bike rides and a little bookshelf. Two books on it were <cite>Soonish</cite> and <cite>The Lean Startup</cite>.</p>
+      <p className="lead">I grew up in Lahore, Pakistan. In 2016, I moved to the U.S. for college and ended up in Appleton, Wisconsin, studying computer science and philosophy at Lawrence University. I graduated in 2020, lived in Chicago and eventually made my way to Seattle.</p>
+      <Globe />
+      <p>I like questions that sound simple until you try to write the code. How close does a driver have to be before you check them in? What would convince you that an AI assistant found the right bug?</p>
+      <p>A previous version of this site had a feed of my bike rides and a little bookshelf. I still ride, cook and read. Two books from that shelf were <cite>Soonish</cite> and <cite>The Lean Startup</cite>.</p>
       <p><a href={internalHref("/work/")}>Things I’ve built</a></p>
     </article>
   );
@@ -227,14 +282,15 @@ function ResumePage() {
   return (
     <>
       <h1>Résumé</h1>
-      <p className="lead">Hamza Ehsan · Software engineer</p>
+      <p className="lead">Hamza Ehsan · Software engineer in Seattle</p>
+      <p>I work on distributed systems, conversational AI and tools for debugging production software.</p>
       <div className="resume-links">
         <a href={internalHref("/resume.pdf")}>View PDF</a>
         <a href={internalHref("/resume.pdf")} download="Hamza_Ehsan_SWE_Resume.pdf">Download résumé</a>
       </div>
       <CareerHistory />
       <h2>Tools I’ve worked with</h2>
-      <p>Java, Python, TypeScript, JavaScript, SQL, AWS Lambda, ECS Fargate, Bedrock, AgentCore, and the Model Context Protocol.</p>
+      <p>I write Java, Python, TypeScript, JavaScript and SQL. On AWS, I’ve worked with Lambda, ECS on Fargate and DynamoDB. My AI work has included Amazon Bedrock, AgentCore and the Model Context Protocol.</p>
     </>
   );
 }
@@ -257,7 +313,7 @@ export default function App({ pathname }) {
   const currentPath = normalizePath(pathname ?? (typeof window !== "undefined" ? window.location.pathname : "/"));
   const Page = pageComponents[currentPath] || NotFoundPage;
   return (
-    <div className="site-shell">
+    <div className={Page === HomePage ? "site-shell home" : "site-shell"}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Header pathname={currentPath} />
       <main id="main-content"><Page /></main>
