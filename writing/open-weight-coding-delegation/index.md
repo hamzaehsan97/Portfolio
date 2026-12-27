@@ -2,7 +2,7 @@
 
 Hamza Ehsan · December 26, 2026
 
-Qwen took 13 seconds to turn a sample JSON payload into TypeScript types. It got them right on the first try. My estimated Claude cost was still 88% higher than I did when I asked Claude to write the types itself.
+Qwen took 13 seconds to turn a sample JSON payload into TypeScript types. It got them right on the first try. Yet asking Claude to delegate that job cost an estimated 9.1 cents, 88% more than the 4.8 cents it cost to have Claude write the types directly.
 
 That was the result I kept coming back to. I understood why I’d pay more when a local model made a mistake. What was I paying for when it got everything right?
 
@@ -30,7 +30,7 @@ I tried a separate local coding agent that could edit files. It returned `invali
 
 ## Round 2. The cheap solution that failed four tests
 
-I put a Python wrapper around Aider. Claude wrote a task description and named the files the worker could touch. Aider read those files, called Qwen and wrote changes in a separate Git worktree. The wrapper ran checks, allowed one local retry and sent Claude a short summary. Claude could request a diff or take over.
+I had Claude Code build a Python wrapper around Aider and run the benchmarks. Claude wrote a task description and named the files the worker could touch. Aider read those files, called Qwen and wrote changes in a separate Git worktree. The wrapper ran checks, allowed one local retry and sent Claude a short summary. Claude could request a diff or take over.
 
 I gave it an expression evaluator, a CSV parser, a cron parser, a diff utility and a rate limiter test suite. I kept a second set of checks out of the prompts so I could grade the result independently.
 
