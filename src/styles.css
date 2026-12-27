@@ -100,6 +100,41 @@ dt { margin-bottom: .65rem; }
 .story { width: min(78%, 75rem); margin: auto; }
 .intro p { max-width: 25em; line-height: 1.38; }
 .story a { color: inherit; }
+.latest-writing {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  border-block: 1px solid #29333c30;
+}
+.latest-writing header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  margin-bottom: clamp(1.3rem, 3vw, 2rem);
+}
+.latest-writing h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3rem); }
+.latest-writing header a { font-size: .95rem; }
+.essay-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 5%;
+  align-items: center;
+  text-decoration: none;
+  border-radius: 1rem;
+}
+.essay-preview img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.essay-preview .dateline { display: block; }
+.essay-preview h3 {
+  margin: 0 0 .9rem;
+  font-size: clamp(1.55rem, 2.45vw, 2.25rem);
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.essay-preview p { font-size: clamp(1rem, 1.35vw, 1.17rem); line-height: 1.5; }
+.essay-link { text-decoration: underline; text-underline-offset: .22em; }
+.essay-preview:is(:hover, :focus-visible) .essay-link { text-decoration-thickness: 2px; }
+.essay-preview:focus-visible { outline-offset: .5rem; }
 .intro a { display: inline-flex; gap: .75rem; align-items: center; margin-top: .55rem; }
 .scene { display: grid; grid-template-columns: 1.08fr 1fr; gap: 3rem 7%; align-items: center; padding: 10svh 0; min-height: 84svh; }
 .scene h2, .contact h2 { font-size: clamp(2.2rem, 3.6vw, 3rem); margin-bottom: 1.4rem; }
@@ -138,7 +173,7 @@ small { color: var(--muted); }
   .home .site-header { padding-inline: 6%; }
   .signature { font-size: 1.55rem; }
   nav { font-size: .9rem; gap: .25rem clamp(.5rem, 3vw, 1.25rem); }
-  .scene, .more, .index-list { grid-template-columns: minmax(0,1fr); }
+  .scene, .more, .index-list, .essay-preview { grid-template-columns: minmax(0,1fr); }
   .scene { min-height: auto; padding-block: 4rem; }
   .flow, .journey .globe { width: 100%; max-width: 26rem; margin: auto; }
   .incident { margin: 0; }

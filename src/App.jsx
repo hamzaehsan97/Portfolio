@@ -139,6 +139,36 @@ function PrototypeFigure() {
   );
 }
 
+const articleDate = new Date(article.date).toLocaleDateString("en-US", {
+  month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+
+function LatestWriting() {
+  return (
+    <section className="latest-writing" aria-labelledby="latest-writing">
+      <header>
+        <h2 id="latest-writing">Latest writing</h2>
+        <a href={internalHref("/writing/")}>All writing <span aria-hidden="true">→</span></a>
+      </header>
+      <article>
+        <a className="essay-preview" href={internalHref(articlePath)} aria-labelledby="latest-title">
+          <img
+            src={internalHref("/images/code-handoff.jpg")}
+            alt="A strip of code unrolls from a laptop and folds into a paper airplane."
+            width="1200" height="800" loading="lazy" decoding="async"
+          />
+          <div>
+            <time className="dateline" dateTime={article.date}>{articleDate}</time>
+            <h3 id="latest-title">{article.title}</h3>
+            <p>I asked Claude Code to hand off five TypeScript tasks to Qwen on my MacBook Pro. Even when Qwen got the code right, I spent more on Claude.</p>
+            <span className="essay-link" aria-hidden="true">Read the article →</span>
+          </div>
+        </a>
+      </article>
+    </section>
+  );
+}
+
 function HomePage() {
   return (
     <Story>
@@ -151,6 +181,8 @@ function HomePage() {
         </div>
         <BinaryShape />
       </header>
+
+      <LatestWriting />
 
       <section className="scene" id="work">
         <div>
@@ -195,8 +227,8 @@ function HomePage() {
           <h2>From Lahore to Seattle.</h2>
           <p>I grew up in Lahore and moved to Wisconsin to study computer science and philosophy. I still use both when I’m debugging. What do I know, and what am I assuming?</p>
           <a href={internalHref("/about/")}>More about me →</a>
-          <h3>Writing</h3>
-          <WritingLinks />
+          <h3>More writing</h3>
+          <WritingLinks includeLatest={false} />
         </div>
         <Globe />
       </section>
@@ -254,13 +286,13 @@ function StackPilotPage() {
   );
 }
 
-function WritingLinks() {
+function WritingLinks({ includeLatest = true }) {
   return (
     <dl className="index-list">
-        <div className="latest-essay">
-          <dt><time dateTime={article.date}>December 26, 2026</time><a href={internalHref(articlePath)}>{article.title}</a></dt>
+        {includeLatest && <div className="latest-essay">
+          <dt><time dateTime={article.date}>{articleDate}</time><a href={internalHref(articlePath)}>{article.title}</a></dt>
           <dd>When Qwen got the code right, why did I spend more on Claude?</dd>
-        </div>
+        </div>}
         <div><dt><a href="https://medium.com/@hamzaehsan75">My Medium archive</a></dt><dd>Notes on software and how I learn new things.</dd></div>
         <div><dt><a href="https://www.stack-pilot.com/blog">StackPilot blog</a></dt><dd>Our team’s writing on debugging production incidents and dealing with technical debt.</dd></div>
       </dl>
