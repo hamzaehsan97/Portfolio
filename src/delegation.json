@@ -1,0 +1,142 @@
+{
+  "title": "The state of open-weight coding task delegation on a MacBook Pro",
+  "author": "Hamza Ehsan",
+  "date": "2026-12-26",
+  "machine": "Apple M6 MacBook Pro, 24 GB unified memory",
+  "planner": "claude-sonnet-5-5",
+  "worker": "Qwen3-Coder-30B-A3B-Instruct Q3_K_M via Ollama and Aider",
+  "context_tokens": 8192,
+  "scope": "Round 3. One paired run per TypeScript task, sequential. Claude Code reported USD estimates include repairs. Excludes local compute, setup and benchmark development. Worker pass means independent checks on local output before Claude repairs.",
+  "tasks": [
+    {
+      "task": "Types from JSON",
+      "direct": {
+        "output": 1089,
+        "cache_create": 8171,
+        "cache_read": 49071,
+        "input": 6,
+        "cost": 0.048493100000000004,
+        "wall_s": 11.5,
+        "turns": 5,
+        "first_pass": true,
+        "accepted": true
+      },
+      "delegated": {
+        "output": 2546,
+        "cache_create": 11376,
+        "cache_read": 200931,
+        "input": 20,
+        "cost": 0.0910971,
+        "wall_s": 34.0,
+        "turns": 14,
+        "first_pass": true,
+        "accepted": true
+      },
+      "worker_pass": true
+    },
+    {
+      "task": "Zod validators",
+      "direct": {
+        "output": 3360,
+        "cache_create": 10362,
+        "cache_read": 48944,
+        "input": 6,
+        "cost": 0.07995440000000001,
+        "wall_s": 21.8,
+        "turns": 5,
+        "first_pass": true,
+        "accepted": true
+      },
+      "delegated": {
+        "output": 4145,
+        "cache_create": 16743,
+        "cache_read": 155626,
+        "input": 16,
+        "cost": 0.1240166,
+        "wall_s": 94.5,
+        "turns": 11,
+        "first_pass": true,
+        "accepted": true
+      },
+      "worker_pass": false
+    },
+    {
+      "task": "CRUD endpoint",
+      "direct": {
+        "output": 1792,
+        "cache_create": 10096,
+        "cache_read": 70260,
+        "input": 8,
+        "cost": 0.065346,
+        "wall_s": 12.8,
+        "turns": 7,
+        "first_pass": true,
+        "accepted": true
+      },
+      "delegated": {
+        "output": 2882,
+        "cache_create": 11758,
+        "cache_read": 177564,
+        "input": 18,
+        "cost": 0.0936444,
+        "wall_s": 42.6,
+        "turns": 11,
+        "first_pass": true,
+        "accepted": true
+      },
+      "worker_pass": true
+    },
+    {
+      "task": "React form",
+      "direct": {
+        "output": 6290,
+        "cache_create": 26476,
+        "cache_read": 243183,
+        "input": 24,
+        "cost": 0.1931703,
+        "wall_s": 44.5,
+        "turns": 20,
+        "first_pass": false,
+        "accepted": true
+      },
+      "delegated": {
+        "output": 9746,
+        "cache_create": 32394,
+        "cache_read": 318940,
+        "input": 30,
+        "cost": 0.25899,
+        "wall_s": 147.6,
+        "turns": 19,
+        "first_pass": false,
+        "accepted": true
+      },
+      "worker_pass": false
+    },
+    {
+      "task": "Repository methods",
+      "direct": {
+        "output": 2596,
+        "cache_create": 11170,
+        "cache_read": 71177,
+        "input": 8,
+        "cost": 0.0777737,
+        "wall_s": 15.8,
+        "turns": 7,
+        "first_pass": true,
+        "accepted": true
+      },
+      "delegated": {
+        "output": 2580,
+        "cache_create": 19994,
+        "cache_read": 223735,
+        "input": 24,
+        "cost": 0.1281975,
+        "wall_s": 82.8,
+        "turns": 17,
+        "first_pass": false,
+        "accepted": true
+      },
+      "worker_pass": false
+    }
+  ]
+}

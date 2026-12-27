@@ -1,3 +1,4 @@
+import Delegation, { article, articlePath } from "./Delegation.jsx";
 import { BinaryShape } from "./BinaryShape.jsx";
 import { Story, Flow, Incident, Globe } from "./Scenes.jsx";
 
@@ -22,6 +23,7 @@ export const routeMetadata = {
     description:
       "StackPilot is an AI-powered on-call copilot that investigates alerts and proposes fixes.",
   },
+  [articlePath]: article,
   "/writing/": {
     title: "Writing — Hamza Ehsan",
     description: "Essays and product writing by Hamza Ehsan about software and incident response.",
@@ -255,6 +257,10 @@ function StackPilotPage() {
 function WritingLinks() {
   return (
     <dl className="index-list">
+        <div className="latest-essay">
+          <dt><time dateTime={article.date}>December 26, 2026</time><a href={internalHref(articlePath)}>{article.title}</a></dt>
+          <dd>When Qwen got the code right, why did I spend more on Claude?</dd>
+        </div>
         <div><dt><a href="https://medium.com/@hamzaehsan75">My Medium archive</a></dt><dd>Notes on software and how I learn new things.</dd></div>
         <div><dt><a href="https://www.stack-pilot.com/blog">StackPilot blog</a></dt><dd>Our team’s writing on debugging production incidents and dealing with technical debt.</dd></div>
       </dl>
@@ -262,7 +268,7 @@ function WritingLinks() {
 }
 
 function WritingPage() {
-  return <><h1>Writing</h1><p className="lead">I write to figure out what I’ve learned. My own essays live on Medium. For a closer look at how we think about on-call work, start with the StackPilot blog.</p><WritingLinks /></>;
+  return <><h1>Writing</h1><p className="lead">I write to figure out what I’ve learned. Here’s my latest experiment, alongside older essays and the StackPilot engineering blog.</p><WritingLinks /></>;
 }
 
 function AboutPage() {
@@ -304,6 +310,7 @@ const pageComponents = {
   "/career/": CareerPage,
   "/work/": WorkPage,
   "/work/stackpilot/": StackPilotPage,
+  [articlePath]: Delegation,
   "/writing/": WritingPage,
   "/about/": AboutPage,
   "/resume/": ResumePage,

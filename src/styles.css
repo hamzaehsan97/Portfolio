@@ -180,3 +180,25 @@ small { color: var(--muted); }
   .intro h1 { font-size: clamp(2rem, 9.7vw, 2.7rem); }
   .binary { width: min(100%, 46svh); }
 }
+
+.latest-essay { grid-column: 1 / -1; }
+.latest-essay time, .delegation .byline {
+  display: block; color: var(--muted); font: .85rem/1.6 var(--mono); margin-bottom: .65rem;
+}
+.delegation { margin-inline: auto; }
+.delegation h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); }
+.delegation header { margin-bottom: 2rem; }
+.delegation p { line-height: 1.68; }
+.delegation code { font-size: .9em; }
+.delegation table {
+  width: 100%; border-collapse: collapse; margin: 1.75rem 0;
+  font-size: clamp(.78rem, 2.8vw, 1rem); font-variant-numeric: tabular-nums;
+}
+.delegation caption { color: var(--muted); margin-bottom: .8rem; text-align: left; }
+.delegation :is(th, td) { padding: .7rem .18rem; text-align: right; border-bottom: 1px solid var(--rule); }
+.delegation th:first-child { text-align: left; overflow-wrap: anywhere; }
+.delegation tbody th { font-weight: 400; }
+.delegation tfoot { font-weight: 600; color: var(--accent); }
+.delegation aside { margin-top: 3rem; border-top: 1px solid var(--rule); color: var(--muted); }
+.delegation aside h2 { font-size: 1.5rem; }
+.delegation aside p { font-size: 1rem; }

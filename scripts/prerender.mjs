@@ -35,15 +35,48 @@ function withMetadata(html, pathname, metadata) {
     .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${description}" />`);
 }
 
+function articleMarkdown(rendered) {
+  const body = rendered.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+  return body.slice(body.indexOf("<header>")).replace(/<!--.*?-->/g, "")
+    .replace(/<h1>/g, "# ").replace(/<h2>/g, "## ")
+    .replace(/<a href="([^"]+)"[^>]*>(.*?)<\/a>/g, (_, href, label) =>
+      "[" + label + "](" + href.replace(/^\/Portfolio\//, "https://hamzaehsan97.github.io/Portfolio/") + ")")
+    .replace(/<\/?strong>/g, "**").replace(/<\/?code>/g, String.fromCharCode(96))
+    .replace(/<\/(h1|h2|p|caption|table)>/g, "\n\n")
+    .replace(/<tr>/g, "|").replace(/<\/tr>/g, "\n")
+    .replace(/<(th|td)\b[^>]*>/g, " ").replace(/<\/(th|td)>/g, " |")
+    .replace("</thead>", "|:---|---:|---:|---:|\n")
+    .replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'").replaceAll("&quot;", '"')
+    .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&").trim() + "\n";
+}
+
 async function writeRoute(pathname, metadata) {
   const rendered = render(pathname);
-  const html = withMetadata(
+  let html = withMetadata(
     template.replace('<div id="root"></div>', `<div id="root">${rendered}</div>`),
     pathname,
     metadata,
   );
   const destination = pathname === "/" ? join(outputDir, "index.html") : join(outputDir, pathname, "index.html");
   await mkdir(dirname(destination), { recursive: true });
+  if (metadata.benchmark) {
+    const url = "https://hamzaehsan.com" + pathname;
+    const post = {
+      "@context": "https://schema.org", "@type": "BlogPosting",
+      headline: metadata.title, description: metadata.description, url,
+      author: { "@type": "Person", name: metadata.benchmark.author, "@id": "https://hamzaehsan.com/#person" },
+      datePublished: metadata.date, inLanguage: "en", mainEntityOfPage: url,
+    };
+    html = html.replace('property="og:type" content="website"', 'property="og:type" content="article"')
+      .replace("</head>", [
+        '<link rel="alternate" type="text/markdown" href="./index.md" />',
+        '<link rel="alternate" type="application/json" href="./results.json" title="Benchmark data" />',
+        '<script type="application/ld+json">' + JSON.stringify(post).replaceAll("<", "\\u003c") + "</script>",
+        "</head>",
+      ].join("\n"));
+    await writeFile(join(dirname(destination), "index.md"), articleMarkdown(rendered));
+    await writeFile(join(dirname(destination), "results.json"), JSON.stringify(metadata.benchmark, null, 2) + "\n");
+  }
   await writeFile(destination, html);
 }
 
