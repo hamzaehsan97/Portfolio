@@ -35,9 +35,15 @@ function withMetadata(html, pathname, metadata) {
     .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${description}" />`);
 }
 
-function articleMarkdown(rendered) {
+function articleMarkdown(rendered, data) {
+  const calls = data.types_task_tool_calls.activities.map(row =>
+    "| " + row.task + " | " + row.direct + " | " + row.delegated + " |"
+  ).join("\n");
   const body = rendered.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
   return body.slice(body.indexOf("<header>")).replace(/<!--.*?-->/g, "")
+    .replace(/<figure\b[\s\S]*?<\/figure>/g, figure => figure.includes("Claude tool calls") ?
+      "Claude tool calls for the types task (including blocked attempts)\n\n| Activity | Direct | Delegated |\n|:---|---:|---:|\n" + calls + "\n\n" : "")
+    .replace(/<br\s*\/?>/g, " / ")
     .replace(/<h1>/g, "# ").replace(/<h2>/g, "## ")
     .replace(/<a href="([^"]+)"[^>]*>(.*?)<\/a>/g, (_, href, label) =>
       "[" + label + "](" + href.replace(/^\/Portfolio\//, "https://hamzaehsan97.github.io/Portfolio/") + ")")
@@ -74,7 +80,7 @@ async function writeRoute(pathname, metadata) {
         '<script type="application/ld+json">' + JSON.stringify(post).replaceAll("<", "\\u003c") + "</script>",
         "</head>",
       ].join("\n"));
-    await writeFile(join(dirname(destination), "index.md"), articleMarkdown(rendered));
+    await writeFile(join(dirname(destination), "index.md"), articleMarkdown(rendered, metadata.benchmark));
     await writeFile(join(dirname(destination), "results.json"), JSON.stringify(metadata.benchmark, null, 2) + "\n");
   }
   await writeFile(destination, html);

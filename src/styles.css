@@ -194,7 +194,7 @@ small { color: var(--muted); }
   width: 100%; border-collapse: collapse; margin: 1.75rem 0;
   font-size: clamp(.78rem, 2.8vw, 1rem); font-variant-numeric: tabular-nums;
 }
-.delegation caption { color: var(--muted); margin-bottom: .8rem; text-align: left; }
+.delegation caption { color: var(--muted); padding-bottom: .85rem; text-align: left; line-height: 1.45; caption-side: top; }
 .delegation :is(th, td) { padding: .7rem .18rem; text-align: right; border-bottom: 1px solid var(--rule); }
 .delegation th:first-child { text-align: left; overflow-wrap: anywhere; }
 .delegation tbody th { font-weight: 400; }
@@ -202,3 +202,37 @@ small { color: var(--muted); }
 .delegation aside { margin-top: 3rem; border-top: 1px solid var(--rule); color: var(--muted); }
 .delegation aside h2 { font-size: 1.5rem; }
 .delegation aside p { font-size: 1rem; }
+
+.delegation .comparison {
+  --direct: #24676b;
+  --delegated: #ad5025;
+  margin: 1.8rem 0;
+  background: #fffdf8;
+  border: 1px solid #ded9ce;
+  border-radius: .85rem;
+  padding: clamp(.85rem, 3vw, 1.55rem);
+  font-variant-numeric: tabular-nums;
+}
+.comparison figcaption { margin: 0; font-size: 1.12rem; font-weight: 600; color: #29333c; }
+.chart-key, .pair-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.chart-key { font-size: .88rem; padding: .75rem 0 .9rem; }
+.chart-key span::before { content: ""; display: inline-block; width: .85rem; height: .65rem; margin-right: .35rem; border-radius: 2px; background: var(--direct); }
+.chart-key span + span::before { background: var(--delegated); }
+.pair { padding: .85rem 0; border-top: 1px solid #e5e0d7; }
+.pair-name { font-size: 1rem; font-weight: 600; justify-content: space-between; margin-bottom: .4rem; }
+.pair-name span { font-weight: 500; font-size: .88rem; }
+.pair-name .pass { color: #206359; }
+.pair-name .fail { color: #943c1e; }
+.measure { display: grid; grid-template-columns: 1fr 4.6rem; align-items: center; text-align: right; font: .87rem/1.6 var(--mono); }
+.track { background: #eeeae2; }
+.track, .track span { display: block; height: .65rem; border-radius: .13rem; }
+.track span { background: var(--direct); }
+.measure + .measure .track span { background: var(--delegated); }
+.chart-note { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.comparison .visually-hidden { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
+.delegation table { line-height: 1.5; }
+.delegation th:last-child { width: 20%; }
+@media (max-width: 480px) {
+  .delegation th:first-child { width: 30%; }
+  .delegation .pair-name { font-size: .94rem; }
+}
