@@ -138,5 +138,31 @@
       },
       "worker_pass": false
     }
-  ]
+  ],
+  "types_task_tool_calls": {
+    "scope": "Types from JSON. Counts include blocked attempts. Each call is assigned to its primary purpose. The final text reply adds one turn in each run.",
+    "activities": [
+      {
+        "task": "Read task and inputs",
+        "direct": 2,
+        "delegated": 3
+      },
+      {
+        "task": "Prepare and correct the handoff",
+        "direct": 0,
+        "delegated": 5
+      },
+      {
+        "task": "Write code or run and accept the worker",
+        "direct": 1,
+        "delegated": 3
+      },
+      {
+        "task": "Inspect and verify the result",
+        "direct": 1,
+        "delegated": 2
+      }
+    ]
+  },
+  "metric": "Claude API-equivalent USD per completed task, including repairs. Each of the five tasks passed final checks in both workflows."
 }
