@@ -20,7 +20,7 @@ export default function Delegation() {
         <p className="byline">{data.author} · <time dateTime={data.date}>December 26, 2026</time></p>
       </header>
 
-      <p className="lead">Qwen took 13 seconds to turn a sample JSON payload into TypeScript types. It got them right on the first try. My estimated Claude cost was still 88% higher than I did when I asked Claude to write the types itself.</p>
+      <p className="lead">Qwen took 13 seconds to turn a sample JSON payload into TypeScript types. It got them right on the first try. Yet asking Claude to delegate that job cost an estimated 9.1 cents, 88% more than the 4.8 cents it cost to have Claude write the types directly.</p>
       <p>That was the result I kept coming back to. I understood why I’d pay more when a local model made a mistake. What was I paying for when it got everything right?</p>
       <p>In the final round, I ran five TypeScript tasks both ways and included the repairs needed to pass the same tests. Delegating through Aider raised the estimated Claude cost from <strong>$0.465 to $0.696</strong> and took <strong>3.8 times as long</strong>. I turned automatic delegation off.</p>
 
@@ -37,7 +37,7 @@ export default function Delegation() {
       <p>I tried a separate local coding agent that could edit files. It returned <code>invalid_json</code> on all five jobs, so Claude took over. A simulated worker that applied known-good solutions cut estimated cost by 29%. That gave me a reason to try a real file-writing worker, though the simulation had the considerable advantage of already knowing the answers.</p>
 
       <h2>Round 2. The cheap solution that failed four tests</h2>
-      <p>I put a Python wrapper around Aider. Claude wrote a task description and named the files the worker could touch. Aider read those files, called Qwen and wrote changes in a separate Git worktree. The wrapper ran checks, allowed one local retry and sent Claude a short summary. Claude could request a diff or take over.</p>
+      <p>I had Claude Code build a Python wrapper around Aider and run the benchmarks. Claude wrote a task description and named the files the worker could touch. Aider read those files, called Qwen and wrote changes in a separate Git worktree. The wrapper ran checks, allowed one local retry and sent Claude a short summary. Claude could request a diff or take over.</p>
       <p>I gave it an expression evaluator, a CSV parser, a cron parser, a diff utility and a rate limiter test suite. I kept a second set of checks out of the prompts so I could grade the result independently.</p>
       <p>The evaluator looked like a win. Claude’s output dropped from 6,345 tokens to 714. The worker added 238 lines and returned a 135-character summary. All ten visible tests passed. Then four of the 75 held-out tests failed.</p>
       <p>Across the five tasks, Qwen passed zero independently. With Claude’s interventions, two passed. Claude working directly passed all five. The delegated runs finished at $0.555 versus $0.628, but three jobs were still unfinished. I couldn’t count that as a saving.</p>
