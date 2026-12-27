@@ -231,7 +231,14 @@ small { color: var(--muted); }
 .chart-note { color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .comparison .visually-hidden { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
 .delegation table { line-height: 1.5; }
-.delegation th:last-child { width: 20%; }
+.delegation .subtitle { font-size: clamp(1.17rem, 2.5vw, 1.4rem); line-height: 1.4; color: var(--muted); text-wrap: balance; }
+.delegation ul { padding-left: 1.35rem; font-size: 1.1rem; line-height: 1.68; }
+.delegation li { margin-bottom: .65rem; }
+.delegation li::marker { color: var(--accent); }
+.delegation .formula { padding: .9rem 1rem; border-left: 3px solid #24676b; background: #fffdf8; }
+.delegation .formula code { font: .95rem/1.6 var(--mono); }
+.delegation table:has(th:nth-child(4)) thead th:last-child { width: 20%; }
+.delegation table:not(:has(th:nth-child(3))) :is(th,td):last-child { width: 62%; overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .delegation th:first-child { width: 30%; }
   .delegation .pair-name { font-size: .94rem; }

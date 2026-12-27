@@ -36,22 +36,24 @@ function withMetadata(html, pathname, metadata) {
 }
 
 function articleMarkdown(rendered, data) {
-  const calls = data.types_task_tool_calls.activities.map(row =>
+  const turns = data.types_task_turns.activities.map(row =>
     "| " + row.task + " | " + row.direct + " | " + row.delegated + " |"
   ).join("\n");
   const body = rendered.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
   return body.slice(body.indexOf("<header>")).replace(/<!--.*?-->/g, "")
-    .replace(/<figure\b[\s\S]*?<\/figure>/g, figure => figure.includes("Claude tool calls") ?
-      "Claude tool calls for the types task (including blocked attempts)\n\n| Activity | Direct | Delegated |\n|:---|---:|---:|\n" + calls + "\n\n" : "")
+    .replace(/<figure\b[\s\S]*?<\/figure>/g, figure => figure.includes("Where Claude") ?
+      "Where Claude’s turns went on the types task\n\n| Activity | Direct | Delegated |\n|:---|---:|---:|\n" + turns + "\n\n" : "")
     .replace(/<br\s*\/?>/g, " / ")
-    .replace(/<h1>/g, "# ").replace(/<h2>/g, "## ")
+    .replace(/<h1>/g, "# ").replace(/<h2[^>]*>/g, "## ").replace(/<h3>/g, "### ")
+    .replace(/<li>/g, "- ").replace(/<\/li>/g, "\n").replace(/<\/ul>/g, "\n")
+    .replace(/<thead>(.*?)<\/thead>/g, (_, row) =>
+      row + "|:---|" + "---:|".repeat(row.match(/<th\b/g).length - 1) + "\n")
     .replace(/<a href="([^"]+)"[^>]*>(.*?)<\/a>/g, (_, href, label) =>
       "[" + label + "](" + href.replace(/^\/Portfolio\//, "https://hamzaehsan97.github.io/Portfolio/") + ")")
     .replace(/<\/?strong>/g, "**").replace(/<\/?code>/g, String.fromCharCode(96))
-    .replace(/<\/(h1|h2|p|caption|table)>/g, "\n\n")
+    .replace(/<\/(h1|h2|h3|p|caption|table)>/g, "\n\n")
     .replace(/<tr>/g, "|").replace(/<\/tr>/g, "\n")
     .replace(/<(th|td)\b[^>]*>/g, " ").replace(/<\/(th|td)>/g, " |")
-    .replace("</thead>", "|:---|---:|---:|---:|\n")
     .replace(/<[^>]+>/g, "").replaceAll("&#x27;", "'").replaceAll("&quot;", '"')
     .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&").trim() + "\n";
 }

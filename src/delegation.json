@@ -1,12 +1,12 @@
 {
-  "title": "The state of open-weight coding task delegation on a MacBook Pro",
+  "title": "Open-weight models can write the code. The handoff is what costs money.",
   "author": "Hamza Ehsan",
   "date": "2026-12-26",
-  "machine": "Apple M6 MacBook Pro, 24 GB unified memory",
+  "machine": "MacBook Pro, 24 GB unified memory",
   "planner": "claude-sonnet-5-5",
   "worker": "Qwen3-Coder-30B-A3B-Instruct Q3_K_M via Ollama and Aider",
   "context_tokens": 8192,
-  "scope": "Round 3. One paired run per TypeScript task, sequential. Claude Code reported USD estimates include repairs. Excludes local compute, setup and benchmark development. Worker pass means independent checks on local output before Claude repairs.",
+  "scope": "Round 3. One scored run per workflow and task. The corrected types run replaces the original invalid prompt. Excludes electricity, setup and abandoned runs. Worker pass means independent checks before Claude repairs.",
   "tasks": [
     {
       "task": "Types from JSON",
@@ -22,13 +22,13 @@
         "accepted": true
       },
       "delegated": {
-        "output": 2546,
-        "cache_create": 11376,
-        "cache_read": 200931,
-        "input": 20,
-        "cost": 0.0910971,
-        "wall_s": 34,
-        "turns": 14,
+        "output": 2312,
+        "cache_create": 10555,
+        "cache_read": 155506,
+        "input": 16,
+        "cost": 0.08092260000000001,
+        "wall_s": 36.7,
+        "turns": 9,
         "first_pass": true,
         "accepted": true
       },
@@ -139,30 +139,53 @@
       "worker_pass": false
     }
   ],
-  "types_task_tool_calls": {
-    "scope": "Types from JSON. Counts include blocked attempts. Each call is assigned to its primary purpose. The final text reply adds one turn in each run.",
+  "metric": "Claude API-equivalent USD per completed task, including repairs. Each of the five tasks passed final checks in both workflows.",
+  "types_task_turns": {
+    "scope": "Corrected types run. Each tool call counts as a turn, including blocked attempts. The last shell call accepted and verified the result. Each run ended with a reply.",
+    "worker_seconds": 16,
+    "delegated_shell_calls": 6,
     "activities": [
       {
-        "task": "Read task and inputs",
+        "task": "Read the task and inputs",
         "direct": 2,
         "delegated": 3
       },
       {
-        "task": "Prepare and correct the handoff",
+        "task": "Prepare the handoff",
         "direct": 0,
-        "delegated": 5
+        "delegated": 2
       },
       {
-        "task": "Write code or run and accept the worker",
-        "direct": 1,
-        "delegated": 3
-      },
-      {
-        "task": "Inspect and verify the result",
+        "task": "Write code or invoke the worker",
         "direct": 1,
         "delegated": 2
+      },
+      {
+        "task": "Check the result and accept any patch",
+        "direct": 1,
+        "delegated": 1
+      },
+      {
+        "task": "Report the result",
+        "direct": 1,
+        "delegated": 1
       }
     ]
   },
-  "metric": "Claude API-equivalent USD per completed task, including repairs. Each of the five tasks passed final checks in both workflows."
+  "totals": {
+    "direct": {
+      "cost": 0.4647375,
+      "output": 15127,
+      "wall_s": 106.4,
+      "turns": 44,
+      "cache_read": 482635
+    },
+    "delegated": {
+      "cost": 0.6857711,
+      "output": 21665,
+      "wall_s": 404.2,
+      "turns": 67,
+      "cache_read": 1031371
+    }
+  }
 }
