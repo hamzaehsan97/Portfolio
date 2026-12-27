@@ -13,7 +13,7 @@ Hamza Ehsan is a Seattle-based Software Development Engineer II specializing in 
 
 ## Writing
 
-- [The state of open-weight coding task delegation on a MacBook Pro](https://hamzaehsan97.github.io/Portfolio/writing/open-weight-coding-delegation/index.md): Hamza Ehsan, December 26, 2026. Three experiments with Claude Code, Ollama, Qwen3-Coder and Aider on a 24 GB M6 MacBook Pro.
+- [Open-weight models can write the code. The handoff is what costs money.](https://hamzaehsan97.github.io/Portfolio/writing/open-weight-coding-delegation/index.md): Hamza Ehsan, December 26, 2026. Three experiments with Claude Code, Ollama, Qwen3-Coder and Aider on a 24 GB MacBook Pro.
 - [TypeScript benchmark results](https://hamzaehsan97.github.io/Portfolio/writing/open-weight-coding-delegation/results.json): Paired Claude usage, estimated costs in USD, elapsed seconds and correctness after repairs for five tasks.
 
 ## Profiles
